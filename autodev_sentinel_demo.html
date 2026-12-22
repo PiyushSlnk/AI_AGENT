@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoDev Sentinel — AI Agent Engineering Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .agent-active { animation: pulse-slow 1.5s infinite; }
+    .terminal-scroll::-webkit-scrollbar { width: 6px; }
+    .terminal-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showView('landing')">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 font-bold text-slate-950">AS</div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight">AutoDev Sentinel</h1>
+          <p class="text-[11px] text-slate-400">Multi-Agent CI/CD Self-Healing System</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2">
+        <button id="nav-landing" onclick="showView('landing')" class="rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700">Overview</button>
+        <button id="nav-simulator" onclick="showView('simulator')" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500">Launch Live Simulator</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- LANDING PAGE VIEW -->
+  <main id="view-landing" class="mx-auto max-w-7xl px-6 py-16">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
+          AI Agent Engineering • Live Seminar Demo
+        </span>
+        <h2 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          Meet <span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">AutoDev Sentinel</span>:<br/>Autonomous CI/CD Repair.
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-slate-300">
+          Modern software pipelines break constantly due to flaky tests, missing dependencies, and syntax errors. <strong>AutoDev Sentinel</strong> demonstrates how specialized AI agents collaborate to detect build failures, reason about root causes, write targeted patches, and verify fixes automatically—before a human engineer even opens the ticket.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <button onclick="showView('simulator')" class="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-500">
+            Launch Live Simulator →
+          </button>
+          <a href="#architecture" class="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500">
+            Explore 3-Part Architecture
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual Summary Card -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">System Pipeline Overview</span>
+          <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-400">3 Autonomous Agents</span>
+        </div>
+        <div class="mt-5 space-y-4">
+          <div class="flex items-start gap-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400 font-bold">A</div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Part A: Triage & Log Analyzer Agent</h3>
+              <p class="mt-1 text-xs text-slate-400">Ingests raw CI/CD stack traces, classifies failure type (Dependency, Type Error, Unit Test), and isolates the failing file and line.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-400 font-bold">B</div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Part B: Root-Cause & Patch Generator Agent</h3>
+              <p class="mt-1 text-xs text-slate-400">Uses ReAct reasoning + codebase context to formulate a minimal, safe code patch without introducing regressions.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 font-bold">C</div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Part C: Verification & PR Sentinel Agent</h3>
+              <p class="mt-1 text-xs text-slate-400">Re-runs the sandbox test suite, validates build health, and opens an annotated Pull Request with confidence score and diff.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture Breakdown Section -->
+    <section id="architecture" class="mt-20 border-t border-slate-800 pt-14">
+      <div class="text-center">
+        <h3 class="text-2xl font-bold tracking-tight">How the Seminar Demo Works</h3>
+        <p class="mt-2 text-sm text-slate-400">Built for live classroom walkthroughs — select a real-world failure scenario and watch each agent act step-by-step.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
+          <p class="text-xs font-semibold text-amber-400">STEP 01</p>
+          <h4 class="mt-2 text-lg font-semibold">Pick a Failure Scenario</h4>
+          <p class="mt-2 text-sm text-slate-400">Choose between a Python ImportError, a JavaScript TypeError in production, or a failing API authentication test.</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
+          <p class="text-xs font-semibold text-indigo-400">STEP 02</p>
+          <h4 class="mt-2 text-lg font-semibold">Watch Agent Reasoning</h4>
+          <p class="mt-2 text-sm text-slate-400">Observe real-time Thought → Action → Observation logs as Part A, B, and C hand off context to one another.</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
+          <p class="text-xs font-semibold text-emerald-400">STEP 03</p>
+          <h4 class="mt-2 text-lg font-semibold">Inspect Patch & PR</h4>
+          <p class="mt-2 text-sm text-slate-400">Review the generated code diff, test pass verification, and auto-generated Pull Request summary ready for human approval.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIVE SIMULATOR VIEW -->
+  <main id="view-simulator" class="hidden mx-auto max-w-7xl px-6 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Live Multi-Agent Simulator</h2>
+        <p class="mt-1 text-sm text-slate-400">Trigger a CI/CD failure scenario and watch Parts A, B, and C collaborate in real time.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <select id="scenario-select" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none">
+          <option value="dep">Scenario 1: Missing Python Dependency (ModuleNotFoundError)</option>
+          <option value="null">Scenario 2: Null Pointer in Payment API (TypeError)</option>
+          <option value="auth">Scenario 3: JWT Expiration Regression (Test Failure)</option>
+        </select>
+        <button id="run-btn" onclick="runSimulation()" class="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
+          ▶ Run AutoDev Pipeline
+        </button>
+      </div>
+    </div>
+
+    <!-- Agent Status Cards -->
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <div id="card-a" class="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Part A • Triage Agent</span>
+          <span id="status-a" class="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">IDLE</span>
+        </div>
+        <p id="desc-a" class="mt-2 text-xs text-slate-400">Waiting for CI/CD webhook failure event...</p>
+      </div>
+      <div id="card-b" class="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Part B • Patch Agent</span>
+          <span id="status-b" class="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">IDLE</span>
+        </div>
+        <p id="desc-b" class="mt-2 text-xs text-slate-400">Awaiting root-cause diagnosis from Part A...</p>
+      </div>
+      <div id="card-c" class="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Part C • Verification Agent</span>
+          <span id="status-c" class="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">IDLE</span>
+        </div>
+        <p id="desc-c" class="mt-2 text-xs text-slate-400">Ready to execute sandbox test suite...</p>
+      </div>
+    </div>
+
+    <!-- Live Logs & Generated Patch -->
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      <div class="flex flex-col rounded-xl border border-slate-800 bg-slate-900/70 overflow-hidden">
+        <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-3">
+          <span class="text-xs font-semibold text-slate-300">Agent Reasoning Stream (ReAct Trace)</span>
+          <button onclick="clearLogs()" class="text-xs text-slate-400 hover:text-white">Clear</button>
+        </div>
+        <div id="terminal-logs" class="terminal-scroll h-80 overflow-y-auto p-4 font-mono text-xs leading-relaxed text-slate-300 space-y-2">
+          <div class="text-slate-500">// Click "Run AutoDev Pipeline" to start the multi-agent demo.</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col rounded-xl border border-slate-800 bg-slate-900/70 overflow-hidden">
+        <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-3">
+          <span class="text-xs font-semibold text-slate-300">Generated Code Patch & PR Summary</span>
+          <span id="pr-badge" class="hidden rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">PR READY • TESTS PASSED</span>
+        </div>
+        <pre id="patch-output" class="terminal-scroll h-80 overflow-y-auto p-4 font-mono text-xs leading-relaxed text-slate-400">// No patch generated yet.</pre>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SCENARIOS = {
+      dep: {
+        error: "ModuleNotFoundError: No module named 'pydantic_settings' in app/config.py:12",
+        diagnosis: "Dependency mismatch: requirements.txt missing 'pydantic-settings>=2.2.0'.",
+        patch: `--- a/requirements.txt
++++ b/requirements.txt
+@@ -14,3 +14,4 @@
+ fastapi==0.110.0
+ uvicorn==0.29.0
+ pydantic==2.6.4
++pydantic-settings>=2.2.0`,
+        prTitle: "fix(deps): add missing pydantic-settings to requirements.txt",
+        tests: "18/18 unit & integration tests passed (1.42s)"
+      },
+      null: {
+        error: "TypeError: Cannot read properties of undefined (reading 'currency') at checkout.js:48",
+        diagnosis: "Missing null-guard on cart.pricing object when discount promo returns null.",
+        patch: `--- a/src/services/checkout.js
++++ b/src/services/checkout.js
+@@ -45,4 +45,5 @@
+ export function formatTotal(cart) {
+-  const code = cart.pricing.currency;
++  const code = cart?.pricing?.currency ?? 'USD';
+   return \`\${code} \${cart.total.toFixed(2)}\`;
+ }`,
+        prTitle: "fix(checkout): guard undefined pricing object with default currency",
+        tests: "24/24 Jest tests passed (0.88s)"
+      },
+      auth: {
+        error: "AssertionError: Expected HTTP 401 for expired JWT, got 200 in tests/test_auth.py:73",
+        diagnosis: "verify_exp flag accidentally disabled in decode_token() helper.",
+        patch: `--- a/app/auth/jwt_utils.py
++++ b/app/auth/jwt_utils.py
+@@ -21,3 +21,3 @@
+ def decode_token(token: str):
+-    return jwt.decode(token, SECRET, algorithms=['HS256'], options={'verify_exp': False})
++    return jwt.decode(token, SECRET, algorithms=['HS256'], options={'verify_exp': True})`,
+        prTitle: "fix(security): re-enable JWT expiration verification",
+        tests: "31/31 security & auth tests passed (2.11s)"
+      }
+    };
+
+    function showView(view) {
+      document.getElementById('view-landing').classList.toggle('hidden', view !== 'landing');
+      document.getElementById('view-simulator').classList.toggle('hidden', view !== 'simulator');
+      document.getElementById('nav-landing').className = view === 'landing'
+        ? 'rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white'
+        : 'rounded-lg px-4 py-2 text-sm font-medium text-slate-400 hover:text-white';
+      document.getElementById('nav-simulator').className = view === 'simulator'
+        ? 'rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white'
+        : 'rounded-lg bg-indigo-600/80 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500';
+    }
+
+    function setAgentState(part, status, colorClass, text) {
+      const badge = document.getElementById('status-' + part);
+      const card = document.getElementById('card-' + part);
+      const desc = document.getElementById('desc-' + part);
+      badge.textContent = status;
+      badge.className = `rounded px-2 py-0.5 text-[11px] font-medium ${colorClass}`;
+      card.classList.toggle('agent-active', status === 'RUNNING');
+      desc.textContent = text;
+    }
+
+    function addLog(tag, color, message) {
+      const container = document.getElementById('terminal-logs');
+      const row = document.createElement('div');
+      row.innerHTML = `<span class="font-bold ${color}">[${tag}]</span> ${message}`;
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function clearLogs() {
+      document.getElementById('terminal-logs').innerHTML = '';
+      document.getElementById('patch-output').textContent = '// No patch generated yet.';
+      document.getElementById('pr-badge').classList.add('hidden');
+      setAgentState('a', 'IDLE', 'bg-slate-800 text-slate-400', 'Waiting for CI/CD webhook failure event...');
+      setAgentState('b', 'IDLE', 'bg-slate-800 text-slate-400', 'Awaiting root-cause diagnosis from Part A...');
+      setAgentState('c', 'IDLE', 'bg-slate-800 text-slate-400', 'Ready to execute sandbox test suite...');
+    }
+
+    let isRunning = false;
+    async function runSimulation() {
+      if (isRunning) return;
+      isRunning = true;
+      const runBtn = document.getElementById('run-btn');
+      runBtn.disabled = true;
+      runBtn.classList.add('opacity-50');
+      clearLogs();
+
+      const key = document.getElementById('scenario-select').value;
+      const s = SCENARIOS[key];
+      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+      addLog('WEBHOOK', 'text-rose-400', `Build failed: ${s.error}`);
+      await sleep(700);
+
+      // Part A
+      setAgentState('a', 'RUNNING', 'bg-amber-500/20 text-amber-300', 'Parsing CI/CD stack trace and isolating failing file...');
+      addLog('PART A', 'text-amber-400', 'Thought: Extracting traceback and classifying failure category.');
+      await sleep(900);
+      addLog('PART A', 'text-amber-400', `Observation: ${s.diagnosis}`);
+      setAgentState('a', 'DONE', 'bg-emerald-500/20 text-emerald-300', 'Root cause isolated & handed off to Part B.');
+      await sleep(700);
+
+      // Part B
+      setAgentState('b', 'RUNNING', 'bg-indigo-500/20 text-indigo-300', 'Synthesizing minimal safe patch via ReAct loop...');
+      addLog('PART B', 'text-indigo-400', 'Thought: Generating minimal diff to resolve root cause without breaking API.');
+      await sleep(1000);
+      document.getElementById('patch-output').textContent = `# Proposed PR: ${s.prTitle}
+
+${s.patch}`;
+      addLog('PART B', 'text-indigo-400', 'Action: Patch generated and staged in isolated sandbox branch.');
+      setAgentState('b', 'DONE', 'bg-emerald-500/20 text-emerald-300', 'Patch synthesized & passed to Part C.');
+      await sleep(700);
+
+      // Part C
+      setAgentState('c', 'RUNNING', 'bg-cyan-500/20 text-cyan-300', 'Executing sandbox CI test suite...');
+      addLog('PART C', 'text-cyan-400', 'Action: Running automated regression test suite in Docker sandbox...');
+      await sleep(1100);
+      addLog('PART C', 'text-emerald-400', `Verification PASSED: ${s.tests}`);
+      addLog('PART C', 'text-emerald-400', `PR Opened: "${s.prTitle}" (Confidence: 97%)`);
+      setAgentState('c', 'VERIFIED', 'bg-emerald-500/20 text-emerald-300', s.tests);
+      document.getElementById('pr-badge').classList.remove('hidden');
+
+      runBtn.disabled = false;
+      runBtn.classList.remove('opacity-50');
+      isRunning = false;
+    }
+  </script>
+</body>
+</html>
